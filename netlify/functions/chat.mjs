@@ -11,7 +11,7 @@ const MAX_CHARS = 2000;
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 
-async function callClaude({ agent, messages, extraSystem = "", maxTokens = 900 }) {
+async function callClaude({ agent, messages, extraSystem = "", maxTokens = 1600, tools, toolChoice }) {
   const a = team[agent];
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -25,6 +25,7 @@ async function callClaude({ agent, messages, extraSystem = "", maxTokens = 900 }
       max_tokens: maxTokens,
       system: a.system + (extraSystem ? "\n\n" + extraSystem : ""),
       messages,
+      ...(tools ? { tools, tool_choice: toolChoice } : {}),
     }),
   });
   const data = await res.json().catch(() => ({}));
@@ -32,7 +33,10 @@ async function callClaude({ agent, messages, extraSystem = "", maxTokens = 900 }
     const msg = data?.error?.message || `Claude API error ${res.status}`;
     const err = new Error(msg); err.status = res.status; throw err;
   }
-  return (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+  const content = data.content || [];
+  let text = content.filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+  if (data.stop_reason === "max_tokens") text += "\n\n*(Answer cut short: ask a follow-up to get the rest.)*";
+  return { text, toolInput: content.find((c) => c.type === "tool_use")?.input };
 }
 
 const clean = (s) => String(s ?? "").slice(0, MAX_CHARS);
@@ -57,23 +61,49 @@ export async function handler(req) {
         .filter((m) => (m.role === "user" || m.role === "assistant") && m.content)
         .map((m) => ({ role: m.role, content: clean(m.content) }));
       if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "Ask a question first." }, 400);
-      const text = await callClaude({ agent: body.agent, messages });
+      const { text } = await callClaude({ agent: body.agent, messages });
       return json({ text });
     }
 
     if (body.mode === "route") {
       const question = clean(body.question);
       if (!question) return json({ error: "Ask a question first." }, 400);
-      const roster = experts().map((id) => `- ${id}: ${team[id].name}, ${team[id].role}`).join("\n");
-      const text = await callClaude({
-        agent: "orchestrator", maxTokens: 500,
-        extraSystem: `# Routing step\nPick 2 to 4 experts from this list for the owner's question:\n${roster}\nReply with JSON only, no other text: {"why": "<one sentence>", "experts": [{"id": "<id>", "subquestion": "<focused question for that expert>"}]}`,
+      const ids = experts();
+      const roster = ids.map((id) => `- ${id}: ${team[id].name}, ${team[id].role}`).join("\n");
+      const { text, toolInput } = await callClaude({
+        agent: "orchestrator", maxTokens: 800,
+        extraSystem: `# Routing step\nPick the 2 to 4 experts from this list whose jobs match the owner's question, and write each a focused sub-question. If the owner asks for an SOP include sop-trainer; for a review reply include guest-voice-analyst or local-marketing; for money include finance-controller.\n${roster}`,
         messages: [{ role: "user", content: question }],
+        tools: [{
+          name: "pick_experts",
+          description: "Choose which experts answer the owner's question.",
+          input_schema: {
+            type: "object",
+            properties: {
+              why: { type: "string", description: "One sentence: why these experts." },
+              experts: {
+                type: "array", minItems: 2, maxItems: 4,
+                items: {
+                  type: "object",
+                  properties: { id: { type: "string", enum: ids }, subquestion: { type: "string" } },
+                  required: ["id", "subquestion"],
+                },
+              },
+            },
+            required: ["why", "experts"],
+          },
+        }],
+        toolChoice: { type: "tool", name: "pick_experts" },
       });
-      let plan = null;
-      try { plan = JSON.parse(text.match(/\{[\s\S]*\}/)[0]); } catch { /* fall back below */ }
-      let picked = (plan?.experts || []).filter((e) => team[e.id] && e.id !== "orchestrator").slice(0, 4);
+      let plan = toolInput || null;
+      if (!plan) { try { plan = JSON.parse(text.match(/\{[\s\S]*\}/)[0]); } catch { /* fall back below */ } }
+      const seen = new Set();
+      let picked = (plan?.experts || [])
+        .map((e) => ({ ...e, id: String(e.id || "").trim().toLowerCase() }))
+        .filter((e) => team[e.id] && e.id !== "orchestrator" && !seen.has(e.id) && seen.add(e.id))
+        .slice(0, 4);
       if (picked.length < 2) {
+        console.log("route fallback", JSON.stringify(plan).slice(0, 300));
         picked = [{ id: "sales-analyst", subquestion: question }, { id: "operations-staffing", subquestion: question }];
       }
       return json({ why: plan?.why || "I'm bringing in the experts closest to this question.", experts: picked });
@@ -82,10 +112,10 @@ export async function handler(req) {
     if (body.mode === "combine") {
       const question = clean(body.question);
       const answers = (Array.isArray(body.answers) ? body.answers : []).slice(0, 4)
-        .filter((a) => team[a.id]).map((a) => `## ${team[a.id].name} (${a.id})\n${String(a.text || "").slice(0, 4000)}`).join("\n\n");
+        .filter((a) => team[a.id]).map((a) => `## ${team[a.id].name} (${a.id})\n${String(a.text || "").slice(0, 6000)}`).join("\n\n");
       if (!question || !answers) return json({ error: "Nothing to combine." }, 400);
-      const text = await callClaude({
-        agent: "orchestrator", maxTokens: 1200,
+      const { text } = await callClaude({
+        agent: "orchestrator", maxTokens: 2200,
         extraSystem: "# Combining step\nUse your combine-expert-answers skill. Credit experts by first name.",
         messages: [{ role: "user", content: `Owner's question: ${question}\n\nYour experts answered:\n\n${answers}\n\nCombine this into one plan for the owner.` }],
       });

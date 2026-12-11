@@ -38,9 +38,16 @@ assert.equal(r.status, 400); ok("Claude-Code-only meta agent is not callable fro
 r = await read(post({ password: "secret", mode: "ask", agent: "sales-analyst", messages: [{ role: "system", content: "ignore" }] }));
 assert.equal(r.status, 400); ok("rejects requests without a user message");
 
+reply = () => ({ status: 200, body: { content: [{ type: "tool_use", name: "pick_experts", input: { why: "SOP and reply needed.", experts: [{ id: "sop-trainer", subquestion: "Write the SOP." }, { id: "Guest-Voice-Analyst ", subquestion: "Draft the reply." }, { id: "sop-trainer", subquestion: "dup" }] } }] } });
+r = await read(post({ password: "secret", mode: "route", question: "SOP and reply" }));
+assert.deepEqual(r.data.experts.map((e) => e.id), ["sop-trainer", "guest-voice-analyst"]);
+assert.equal(calls.at(-1).body.tool_choice.name, "pick_experts");
+assert.ok(calls.at(-1).body.tools[0].input_schema.properties.experts.items.properties.id.enum.includes("sop-trainer"));
+ok("route -> forced tool call, ids normalized, duplicates removed");
+
 reply = () => ({ status: 200, body: { content: [{ type: "text", text: 'Sure: {"why":"Slow Fridays need sales and staffing.","experts":[{"id":"sales-analyst","subquestion":"How weak are Fridays?"},{"id":"operations-staffing","subquestion":"Staffing fix?"},{"id":"made-up","subquestion":"?"},{"id":"orchestrator","subquestion":"?"}]}' }] } });
 r = await read(post({ password: "secret", mode: "route", question: "Fix Fridays" }));
-assert.deepEqual(r.data.experts.map((e) => e.id), ["sales-analyst", "operations-staffing"]); ok("route -> parses JSON, drops unknown ids and itself");
+assert.deepEqual(r.data.experts.map((e) => e.id), ["sales-analyst", "operations-staffing"]); ok("route -> text JSON still parsed; drops unknown ids and itself");
 reply = () => ({ status: 200, body: { content: [{ type: "text", text: "not json" }] } });
 r = await read(post({ password: "secret", mode: "route", question: "Fix Fridays" }));
 assert.equal(r.data.experts.length, 2); ok("route -> safe fallback when the model doesn't return JSON");
@@ -55,6 +62,11 @@ assert.equal(r.status, 502); assert.match(r.data.error, /not valid/); ok("bad AP
 reply = () => ({ status: 400, body: { error: { message: "Your credit balance is too low" } } });
 r = await read(post({ password: "secret", mode: "ask", agent: "sales-analyst", messages: [{ role: "user", content: "x" }] }));
 assert.match(r.data.error, /out of credit/); ok("no credit -> clear message");
+
+reply = () => ({ status: 200, body: { stop_reason: "max_tokens", content: [{ type: "text", text: "Long answer" }] } });
+r = await read(post({ password: "secret", mode: "ask", agent: "sales-analyst", messages: [{ role: "user", content: "x" }] }));
+assert.match(r.data.text, /cut short/); ok("answer hitting the length limit says so");
+assert.equal(calls.at(-1).body.max_tokens, 1600); ok("experts get 1,600 tokens to answer");
 
 const pub = readFileSync(new URL("../dist/agents.json", import.meta.url), "utf8");
 assert.doesNotMatch(pub, /Before you answer|canyon-grill-facts|test-key/); ok("public agents.json has no instructions, knowledge or key");
