@@ -1,0 +1,103 @@
+/* Restaurant Advisors: same palette and type as Review Pulse */
+:root {
+  --ground: #F6F4EF; --surface: #FFFFFF; --ink: #1B1F1E; --text: #3D4441; --muted: #5B635F;
+  --line: #E3DFD6; --line-soft: #F0EDE6; --good: #1F5F8B; --good-dark: #174766; --good-tint: #E6EEF4;
+  --warm: #FFF3EA; --warm-line: #F2D3BC; --bad-text: #B8420E; --radius: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--ink); }
+body { font-family: Inter, system-ui, sans-serif; line-height: 1.5; }
+a { color: var(--good); }
+h1, h2, .display { font-family: "Space Grotesk", sans-serif; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+.toplinks a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 4px; }
+
+.layout { display: flex; flex-wrap: wrap; max-width: 1280px; margin: 0 auto; min-height: calc(100vh - 58px); }
+.team { flex: 1 1 300px; max-width: 360px; padding: 20px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.chat { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; padding: 20px 24px 12px; gap: 12px; }
+.eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.members { display: flex; flex-direction: column; gap: 8px; }
+
+.member { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font: inherit; color: inherit; cursor: pointer; }
+.member:hover { border-color: #C9C3B6; }
+.member[aria-pressed="true"] { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+.member:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.member[disabled] { cursor: default; opacity: .75; }
+.member.whole { background: var(--good-tint); border-color: transparent; }
+.avatar { flex: none; width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; color: #fff; }
+.team-avatar { background: var(--good); }
+.who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.who strong { font-size: 15px; }
+.who > span { font-size: 13px; color: var(--muted); }
+.who .voice { font-size: 12.5px; color: var(--text); }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: #EDE9E0; color: var(--text); margin-top: 4px; align-self: flex-start; }
+.badge.opus { background: #F3E8DD; } .badge.haiku { background: #E8F1EC; } .badge.sonnet { background: var(--good-tint); }
+
+.chat-head h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+.chat-head p { margin: 4px 0 0; color: var(--text); font-size: 15px; }
+.thread { flex: 1; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; min-height: 240px; padding: 4px 2px; }
+.msg { max-width: 760px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
+.msg.user { align-self: flex-end; background: var(--good); color: #fff; border-color: var(--good); max-width: 620px; }
+.msg .from { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.msg .from .avatar { width: 26px; height: 26px; font-size: 12px; }
+.msg.final { background: var(--warm); border-color: var(--warm-line); }
+.msg.error { background: #FDECEC; border-color: #F2C4C4; color: #8A1C1C; }
+.md p { margin: 0 0 8px; } .md p:last-child { margin-bottom: 0; }
+.md ul, .md ol { margin: 4px 0 8px; padding-left: 22px; } .md li { margin: 2px 0; }
+.md h3, .md h4 { font-family: Inter, sans-serif; font-size: 15px; margin: 10px 0 4px; }
+.md table { border-collapse: collapse; font-size: 14px; margin: 6px 0; display: block; overflow-x: auto; }
+.md td, .md th { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+.typing { color: var(--muted); font-style: italic; }
+.experts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; max-width: 980px; }
+.experts .msg { max-width: none; }
+.sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.plan-note { font-size: 14px; color: var(--text); margin: 0; }
+
+.suggest { display: flex; flex-wrap: wrap; gap: 8px; }
+.suggest button { font: inherit; font-size: 13.5px; text-align: left; padding: 9px 12px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; max-width: 100%; }
+.suggest button:hover { border-color: var(--good); }
+.composer { display: flex; gap: 10px; align-items: flex-end; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; }
+.composer textarea { flex: 1; border: 0; resize: vertical; font: 15px/1.45 Inter, sans-serif; padding: 6px; min-height: 44px; background: transparent; color: var(--ink); }
+.composer textarea:focus { outline: none; }
+.composer:focus-within { border-color: var(--good); }
+.send { min-height: 44px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--good); color: #fff; font: 600 16px Inter, sans-serif; cursor: pointer; }
+.send:hover { background: var(--good-dark); }
+.send:disabled { background: #C9C3B6; cursor: not-allowed; }
+.fine { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+dialog { border: 1px solid var(--line); border-radius: 16px; padding: 24px; max-width: 380px; width: calc(100% - 32px); }
+dialog::backdrop { background: rgba(27, 31, 30, .45); }
+dialog h2 { margin: 0 0 6px; font-size: 20px; }
+dialog p { margin: 0 0 14px; color: var(--text); font-size: 14px; }
+dialog label { font-size: 14px; font-weight: 600; }
+dialog input { width: 100%; margin: 6px 0 14px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+dialog .row { display: flex; justify-content: flex-end; }
+
+/* Phone: experts become a horizontal strip above the chat */
+@media (max-width: 860px) {
+  .team { max-width: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px; }
+  .members, .team { flex-direction: row; overflow-x: auto; }
+  .team .eyebrow { display: none; }
+  .member { flex: none; width: 220px; }
+  .member .voice { display: none; }
+  .chat { padding: 14px 12px 10px; }
+}
+
+/* Resources page */
+.page { max-width: 820px; margin: 0 auto; padding: 32px 24px 64px; }
+.page h1 { font-size: 32px; margin: 0 0 8px; }
+.page h2 { font-size: 20px; margin: 28px 0 8px; }
+.page li { margin: 6px 0; }
+.page table { border-collapse: collapse; width: 100%; font-size: 14px; display: block; overflow-x: auto; }
+.page td, .page th { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+
+/* Desktop: fit the window; the team list and the conversation scroll on their own */
+@media (min-width: 861px) {
+  .layout { height: calc(100vh - 58px); min-height: 520px; flex-wrap: nowrap; }
+  .team { overflow-y: auto; }
+  .chat { min-height: 0; }
+}
+@media (max-width: 860px) { .thread { min-height: 120px; } }

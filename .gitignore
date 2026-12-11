@@ -1,0 +1,6 @@
+node_modules/
+dist/
+netlify/functions/_team.mjs
+.netlify/
+.env
+.DS_Store

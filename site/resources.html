@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; resources · Restaurant Advisors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="./" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" stroke="#1B1F1E"></rect><path d="M5 15h4l2.5-6 4 11 2.5-5H23" stroke="#1F5F8B"></path></svg>
+      Restaurant Advisors
+    </a>
+    <nav class="toplinks"><a href="./">Back to the team</a></nav>
+  </header>
+  <main class="page">
+    <h1>About this app</h1>
+    <p>Restaurant Advisors is a team of nine AI experts ("synthetic employees") built with Claude Code agents. They advise <strong>Canyon Grill</strong>, a fictional independent restaurant with 2 locations in Utah County: the ideal customer from my Review Pulse business. They all work from the same 12-week demo sales and 214 demo reviews as Review Pulse.</p>
+    <p>Built by Maria Carmona for CAI 2300 Introduction to Natural Language Processing (Fall 2026, Dr. Ernesto Lee), Agent Assignment.</p>
+
+    <h2>How it works</h2>
+    <ul>
+      <li>Each expert is a Claude Code subagent in <code>.claude/agents/</code> with its own skills, knowledge folder, brain (Opus, Sonnet or Haiku) and personality.</li>
+      <li><strong>Ask one expert:</strong> the question goes to that agent with its instructions, skills, knowledge and the shared fact sheet.</li>
+      <li><strong>Ask the whole team:</strong> Rosa (orchestrator) picks 2 to 4 experts and writes each a sub-question, they answer in parallel, then Rosa combines their answers into one plan.</li>
+      <li>The Claude API is only called from a Netlify Function, so the API key never reaches the browser.</li>
+    </ul>
+
+    <h2>Project links</h2>
+    <ul>
+      <li><a href="https://github.com/MariaCar777/restaurant-advisors">This app's source code on GitHub</a> (agents, skills, knowledge, research)</li>
+      <li><a href="https://zingy-mandazi-c141b6.netlify.app/">Review Pulse</a>: the sales clarity and review NLP app this team builds on (<a href="https://github.com/MariaCar777/review-pulse">source</a>)</li>
+      <li><a href="https://claude.ai/artifact/NTCut33EUofio3qY7ZNCXQ">Guide: Build a team of synthetic employees with Claude Code</a></li>
+      <li><a href="https://claude.ai/artifact/K55JqCeSxXULMmzki6yv73">Guide: NLP final exam, an app built by your own AI agent team</a></li>
+    </ul>
+
+    <h2>Technical documentation</h2>
+    <ul>
+      <li><a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a> and <a href="https://code.claude.com/docs/en/skills">skills</a></li>
+      <li><a href="https://platform.claude.com/docs/en/models/overview">Claude models overview</a></li>
+      <li><a href="https://docs.netlify.com/build/functions/overview/">Netlify Functions</a> and <a href="https://docs.netlify.com/build/configure-builds/file-based-configuration/">netlify.toml</a></li>
+    </ul>
+
+    <h2>Research the experts use</h2>
+    <ul>
+      <li>Prime cost and benchmarks: <a href="https://pos.toasttab.com/blog/on-the-line/prime-cost">Toast</a>, <a href="https://7shifts.com/blog/restaurant-prime-cost-guide/">7shifts</a>, <a href="https://get.chownow.com/blog/restaurant-industry-benchmarks/">ChowNow</a></li>
+      <li>Menu engineering: <a href="https://umbrex.com/resources/frameworks/consumer-retail-frameworks/menu-engineering-matrix/">Umbrex</a>, <a href="https://pos.toasttab.com/blog/on-the-line/menu-engineering-guide">Toast</a></li>
+      <li>Reviews and revenue: <a href="https://www.library.hbs.edu/working-knowledge/the-yelp-factor-are-consumer-reviews-good-for-business">Harvard Business School (Luca)</a></li>
+      <li>Scheduling: <a href="https://www.hospitalitynet.org/explainer/4134526">Hospitality Net</a></li>
+      <li>Utah food handler rules: <a href="https://le.utah.gov/~2020/bills/hbillenr/HB0232.pdf">Utah H.B. 232</a>, <a href="https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R392-103-4">Utah Admin. Code R392-103-4</a></li>
+    </ul>
+
+    <h2>Limits</h2>
+    <p>The restaurant and data are a demo; plate costs are assumptions. AI answers can be wrong, so check numbers before acting. Food safety answers are not legal advice: confirm with your local health department.</p>
+  </main>
+</body>
+</html>

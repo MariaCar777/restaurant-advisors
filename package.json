@@ -1,0 +1,12 @@
+{
+  "name": "restaurant-advisors",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A team of synthetic employees (Claude agents) that advises an independent Utah restaurant.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

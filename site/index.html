@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Advisors · Review Pulse</title>
+  <meta name="description" content="Talk to a team of AI experts that advise an independent Utah restaurant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="./" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" stroke="#1B1F1E"></rect><path d="M5 15h4l2.5-6 4 11 2.5-5H23" stroke="#1F5F8B"></path></svg>
+      Restaurant Advisors
+    </a>
+    <nav class="toplinks"><a href="resources.html">About</a></nav>
+  </header>
+
+  <div class="layout">
+    <aside class="team" aria-label="Your experts">
+      <p class="eyebrow">Canyon Grill's advisory team</p>
+      <button type="button" class="member whole" data-agent="__team" aria-pressed="true">
+        <span class="avatar team-avatar" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14.5c2.8 0 5 1.6 5 4.5"></path></svg>
+        </span>
+        <span class="who"><strong>Ask the whole team</strong><span>Rosa picks the experts and combines their answers</span></span>
+      </button>
+      <div id="members" class="members"></div>
+    </aside>
+
+    <main class="chat" id="main">
+      <div class="chat-head" id="chatHead"></div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <div class="suggest" id="suggest"></div>
+      <form class="composer" id="composer">
+        <label for="q" class="visually-hidden">Your question</label>
+        <textarea id="q" rows="2" maxlength="1500" placeholder="Ask a question about Canyon Grill…"></textarea>
+        <button class="send" type="submit" id="send">Ask</button>
+      </form>
+      <p class="fine">Demo restaurant and data from Review Pulse. AI answers can be wrong: check numbers before acting.</p>
+    </main>
+  </div>
+
+  <dialog id="pw">
+    <form method="dialog" id="pwForm">
+      <h2>This app needs a password</h2>
+      <p>The owner protects it so strangers can't spend the API credit.</p>
+      <label for="pwInput">Password</label>
+      <input id="pwInput" type="password" autocomplete="current-password" required>
+      <div class="row"><button type="submit" class="send">Continue</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
