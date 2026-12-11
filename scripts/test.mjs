@@ -41,9 +41,23 @@ assert.equal(r.status, 400); ok("rejects requests without a user message");
 reply = () => ({ status: 200, body: { content: [{ type: "tool_use", name: "pick_experts", input: { why: "SOP and reply needed.", experts: [{ id: "sop-trainer", subquestion: "Write the SOP." }, { id: "Guest-Voice-Analyst ", subquestion: "Draft the reply." }, { id: "sop-trainer", subquestion: "dup" }] } }] } });
 r = await read(post({ password: "secret", mode: "route", question: "SOP and reply" }));
 assert.deepEqual(r.data.experts.map((e) => e.id), ["sop-trainer", "guest-voice-analyst"]);
-assert.equal(calls.at(-1).body.tool_choice.name, "pick_experts");
+assert.equal(calls.at(-1).body.tool_choice.type, "auto");
 assert.ok(calls.at(-1).body.tools[0].input_schema.properties.experts.items.properties.id.enum.includes("sop-trainer"));
-ok("route -> forced tool call, ids normalized, duplicates removed");
+ok("route -> tool offered (auto), ids normalized, duplicates removed");
+
+// The model refuses tools -> retry as text, which uses first names
+let n = 0;
+reply = (b) => { n++; return b.tools ? { status: 400, body: { error: { message: 'tool_choice: type "tool" and "any" are not supported for this model.' } } }
+  : { status: 200, body: { content: [{ type: "text", text: '{"why":"x","experts":[{"id":"Ben","subquestion":"SOP"},{"id":"Priya Nair","subquestion":"Reply"}]}' }] } }; };
+r = await read(post({ password: "secret", mode: "route", question: "SOP and reply" }));
+assert.equal(r.status, 200); assert.equal(n, 2);
+assert.deepEqual(r.data.experts.map((e) => e.id), ["sop-trainer", "guest-voice-analyst"]); ok("route -> API refuses tools: retries as text and maps first names");
+
+// Everything fails -> keyword routing, not a fixed pair
+reply = () => ({ status: 500, body: { error: { message: "overloaded" } } });
+r = await read(post({ password: "secret", mode: "route", question: "Wait-time reviews are 91% negative. Give me the SOP and the review reply we should use starting Monday." }));
+assert.equal(r.status, 200);
+assert.deepEqual(r.data.experts.map((e) => e.id), ["sop-trainer", "guest-voice-analyst", "local-marketing", "operations-staffing"]); ok("route -> keyword fallback picks SOP + review experts");
 
 reply = () => ({ status: 200, body: { content: [{ type: "text", text: 'Sure: {"why":"Slow Fridays need sales and staffing.","experts":[{"id":"sales-analyst","subquestion":"How weak are Fridays?"},{"id":"operations-staffing","subquestion":"Staffing fix?"},{"id":"made-up","subquestion":"?"},{"id":"orchestrator","subquestion":"?"}]}' }] } });
 r = await read(post({ password: "secret", mode: "route", question: "Fix Fridays" }));

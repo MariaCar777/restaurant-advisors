@@ -42,6 +42,39 @@ async function callClaude({ agent, messages, extraSystem = "", maxTokens = 1600,
 const clean = (s) => String(s ?? "").slice(0, MAX_CHARS);
 const experts = () => Object.keys(team).filter((id) => id !== "orchestrator");
 
+function parseJson(text) {
+  try { return JSON.parse(String(text).match(/\{[\s\S]*\}/)[0]); } catch { return null; }
+}
+
+// Accepts an exact id, a first or full name ("Ben", "Priya Nair") or an id with extra text.
+function resolveExpert(raw) {
+  const v = String(raw || "").trim().toLowerCase();
+  if (!v) return null;
+  for (const id of experts()) {
+    const name = team[id].name.toLowerCase();
+    if (v === id || v === name || v === name.split(" ")[0] || v.includes(id) || v.startsWith(name.split(" ")[0] + " ")) return id;
+  }
+  return null;
+}
+
+// Last resort: pick experts from words in the question.
+const KEYWORDS = [
+  [/\bsop|procedure|checklist|training|train\b/i, "sop-trainer"],
+  [/review|rating|complain|guest|sentiment|yelp|google/i, "guest-voice-analyst"],
+  [/repl(y|ies)|respond|promot|marketing|social|traffic/i, "local-marketing"],
+  [/menu|item|dish|price|pricing|special/i, "menu-engineer"],
+  [/cost|margin|profit|money|budget|prime|worth/i, "finance-controller"],
+  [/staff|schedul|shift|wait|server|labor|hire|hiring/i, "operations-staffing"],
+  [/permit|food safety|health|handler|inspection|law|legal/i, "compliance-safety"],
+  [/sales|revenue|trend|weekday|friday|slow day|weakest/i, "sales-analyst"],
+];
+function keywordRoute(question) {
+  const ids = [];
+  for (const [re, id] of KEYWORDS) if (re.test(question) && !ids.includes(id)) ids.push(id);
+  for (const id of ["sales-analyst", "operations-staffing"]) if (ids.length < 2 && !ids.includes(id)) ids.push(id);
+  return ids.slice(0, 4);
+}
+
 export async function handler(req) {
   if (req.method !== "POST") return json({ error: "Use POST." }, 405);
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -70,41 +103,56 @@ export async function handler(req) {
       if (!question) return json({ error: "Ask a question first." }, 400);
       const ids = experts();
       const roster = ids.map((id) => `- ${id}: ${team[id].name}, ${team[id].role}`).join("\n");
-      const { text, toolInput } = await callClaude({
-        agent: "orchestrator", maxTokens: 800,
-        extraSystem: `# Routing step\nPick the 2 to 4 experts from this list whose jobs match the owner's question, and write each a focused sub-question. If the owner asks for an SOP include sop-trainer; for a review reply include guest-voice-analyst or local-marketing; for money include finance-controller.\n${roster}`,
-        messages: [{ role: "user", content: question }],
-        tools: [{
-          name: "pick_experts",
-          description: "Choose which experts answer the owner's question.",
-          input_schema: {
-            type: "object",
-            properties: {
-              why: { type: "string", description: "One sentence: why these experts." },
-              experts: {
-                type: "array", minItems: 2, maxItems: 4,
-                items: {
-                  type: "object",
-                  properties: { id: { type: "string", enum: ids }, subquestion: { type: "string" } },
-                  required: ["id", "subquestion"],
-                },
+      const routing = `# Routing step\nPick the 2 to 4 experts from this list whose jobs match the owner's question, and write each a focused sub-question. If the owner asks for an SOP include sop-trainer; for a review reply include guest-voice-analyst or local-marketing; for money include finance-controller.\n${roster}`;
+      const tool = {
+        name: "pick_experts",
+        description: "Choose which experts answer the owner's question. Always call this tool.",
+        input_schema: {
+          type: "object",
+          properties: {
+            why: { type: "string", description: "One sentence: why these experts." },
+            experts: {
+              type: "array", minItems: 2, maxItems: 4,
+              items: {
+                type: "object",
+                properties: { id: { type: "string", enum: ids }, subquestion: { type: "string" } },
+                required: ["id", "subquestion"],
               },
             },
-            required: ["why", "experts"],
           },
-        }],
-        toolChoice: { type: "tool", name: "pick_experts" },
-      });
-      let plan = toolInput || null;
-      if (!plan) { try { plan = JSON.parse(text.match(/\{[\s\S]*\}/)[0]); } catch { /* fall back below */ } }
+          required: ["why", "experts"],
+        },
+      };
+      let plan = null;
+      try {
+        // Offer the tool (not forced: some models refuse a forced tool_choice).
+        const r = await callClaude({
+          agent: "orchestrator", maxTokens: 800, extraSystem: routing + "\nAnswer by calling the pick_experts tool.",
+          messages: [{ role: "user", content: question }], tools: [tool], toolChoice: { type: "auto" },
+        });
+        plan = r.toolInput || parseJson(r.text);
+      } catch (e) {
+        console.log("route with tool failed:", e.message);
+      }
+      if (!plan) {
+        try {
+          const r = await callClaude({
+            agent: "orchestrator", maxTokens: 800,
+            extraSystem: routing + '\nReply with JSON only, no other text: {"why": "<one sentence>", "experts": [{"id": "<id>", "subquestion": "<question>"}]}',
+            messages: [{ role: "user", content: question }],
+          });
+          plan = parseJson(r.text);
+        } catch (e) { console.log("route as text failed:", e.message); }
+      }
       const seen = new Set();
       let picked = (plan?.experts || [])
-        .map((e) => ({ ...e, id: String(e.id || "").trim().toLowerCase() }))
-        .filter((e) => team[e.id] && e.id !== "orchestrator" && !seen.has(e.id) && seen.add(e.id))
+        .map((e) => ({ subquestion: String(e.subquestion || question), id: resolveExpert(e.id) }))
+        .filter((e) => e.id && !seen.has(e.id) && seen.add(e.id))
         .slice(0, 4);
       if (picked.length < 2) {
         console.log("route fallback", JSON.stringify(plan).slice(0, 300));
-        picked = [{ id: "sales-analyst", subquestion: question }, { id: "operations-staffing", subquestion: question }];
+        plan = { why: "I'm bringing in the experts whose areas match your question." };
+        picked = keywordRoute(question).map((id) => ({ id, subquestion: question }));
       }
       return json({ why: plan?.why || "I'm bringing in the experts closest to this question.", experts: picked });
     }
