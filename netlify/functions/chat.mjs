@@ -11,7 +11,7 @@ const MAX_CHARS = 2000;
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 
-async function callClaude({ agent, messages, extraSystem = "", maxTokens = 1600, tools, toolChoice }) {
+async function callClaude({ agent, messages, extraSystem = "", maxTokens = 4000, tools, toolChoice, model }) {
   const a = team[agent];
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -21,7 +21,7 @@ async function callClaude({ agent, messages, extraSystem = "", maxTokens = 1600,
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      model: MODELS[a.model] || MODELS.sonnet,
+      model: model || MODELS[a.model] || MODELS.sonnet,
       max_tokens: maxTokens,
       system: a.system + (extraSystem ? "\n\n" + extraSystem : ""),
       messages,
@@ -36,7 +36,20 @@ async function callClaude({ agent, messages, extraSystem = "", maxTokens = 1600,
   const content = data.content || [];
   let text = content.filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
   if (data.stop_reason === "max_tokens") text += "\n\n*(Answer cut short: ask a follow-up to get the rest.)*";
-  return { text, toolInput: content.find((c) => c.type === "tool_use")?.input };
+  return { text, toolInput: content.find((c) => c.type === "tool_use")?.input, empty: !visible(text), model: model || MODELS[a.model] };
+}
+
+// True when an answer has real words (not just "**" or the cut-short note).
+const visible = (t) => String(t).replace(/\*\(Answer cut short[^)]*\)\*/, "").replace(/[\s*#_\->|]/g, "").length > 3;
+
+// Ask an expert; if the answer comes back empty (e.g. the model spent its budget
+// before writing), ask once more on Sonnet so the owner never sees a blank answer.
+async function askExpert(agent, messages) {
+  const first = await callClaude({ agent, messages });
+  if (!first.empty || first.model === MODELS.sonnet) return first.text;
+  console.log(`empty answer from ${agent} on ${first.model}; retrying on sonnet`);
+  const second = await callClaude({ agent, messages, model: MODELS.sonnet });
+  return second.text;
 }
 
 const clean = (s) => String(s ?? "").slice(0, MAX_CHARS);
@@ -94,7 +107,7 @@ export async function handler(req) {
         .filter((m) => (m.role === "user" || m.role === "assistant") && m.content)
         .map((m) => ({ role: m.role, content: clean(m.content) }));
       if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "Ask a question first." }, 400);
-      const { text } = await callClaude({ agent: body.agent, messages });
+      const text = await askExpert(body.agent, messages);
       return json({ text });
     }
 

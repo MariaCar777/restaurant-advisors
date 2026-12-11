@@ -80,7 +80,16 @@ assert.match(r.data.error, /out of credit/); ok("no credit -> clear message");
 reply = () => ({ status: 200, body: { stop_reason: "max_tokens", content: [{ type: "text", text: "Long answer" }] } });
 r = await read(post({ password: "secret", mode: "ask", agent: "sales-analyst", messages: [{ role: "user", content: "x" }] }));
 assert.match(r.data.text, /cut short/); ok("answer hitting the length limit says so");
-assert.equal(calls.at(-1).body.max_tokens, 1600); ok("experts get 1,600 tokens to answer");
+assert.equal(calls.at(-1).body.max_tokens, 4000); ok("experts get 4,000 tokens to answer");
+
+// Haiku comes back empty -> one retry on Sonnet
+n = 0;
+reply = (b) => { n++; return b.model === "claude-haiku-5-5"
+  ? { status: 200, body: { stop_reason: "max_tokens", content: [{ type: "text", text: "**" }] } }
+  : { status: 200, body: { content: [{ type: "text", text: "Wait-time SOP: 1. Quote honestly. 2. Check back every 15 minutes. 3. Log it." }] } }; };
+r = await read(post({ password: "secret", mode: "ask", agent: "sop-trainer", messages: [{ role: "user", content: "SOP please" }] }));
+assert.equal(n, 2); assert.equal(calls.at(-1).body.model, "claude-sonnet-5-5"); assert.match(r.data.text, /Wait-time SOP/);
+ok("empty Haiku answer -> retried on Sonnet");
 
 const pub = readFileSync(new URL("../dist/agents.json", import.meta.url), "utf8");
 assert.doesNotMatch(pub, /Before you answer|canyon-grill-facts|test-key/); ok("public agents.json has no instructions, knowledge or key");
