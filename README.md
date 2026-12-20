@@ -32,8 +32,11 @@ Why each brain and personality: [docs/agent-brains.md](docs/agent-brains.md). Sh
 | `scripts/team_spec.py`, `scripts/generate_team.py` | Single source of truth for the team, and the generator |
 | `site/` | The web app (plain HTML, CSS, JS) |
 | `scripts/build.mjs` | Netlify build: reads the agents and knowledge, writes `dist/` and the function's team file |
-| `netlify/functions/chat.mjs` | The only code that calls the Claude API (key stays on the server) |
-| `scripts/test.mjs` | 12 tests of the function with a fake Claude API |
+| `lib/advisors.mjs` | The only code that calls an AI model: Claude API or a local Ollama model (key stays on the server) |
+| `netlify/functions/chat.mjs` | The website's function (demo team), a thin wrapper around `lib/advisors.mjs` |
+| `scripts/local.mjs`, `start-local.bat` | The laptop version for real clients (see below) |
+| `clients/` | One folder per real client; ignored by git, so client files never leave the laptop |
+| `scripts/test.mjs`, `scripts/test-local.mjs` | Tests with a fake Claude API and a fake Ollama |
 
 ## Deploy on Netlify
 1. **app.netlify.com** → **Add new project** → **Import an existing project** → **GitHub** → pick **restaurant-advisors**.
@@ -50,7 +53,11 @@ Already deployed and forgot a variable? **Project configuration → Environment 
 - Whole team: `@agent-orchestrator Fridays are our weakest day. Give me a 4-week plan.`
 - More prompts: [docs/how-to-talk-to-your-experts.md](docs/how-to-talk-to-your-experts.md)
 
-## Run locally
+## Run on your laptop (real clients)
+Client work runs on the laptop, not the website: double-click `start-local.bat`, or `npm run local -- llaneros`.
+Claude API or a free local model (Ollama), your choice in `.env`. Setup: [docs/07-run-on-your-laptop.md](docs/07-run-on-your-laptop.md).
+
+## Build and test
 ```
 npm run build
 npm test

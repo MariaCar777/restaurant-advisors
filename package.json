@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A team of synthetic employees (Claude agents) that advises an independent Utah restaurant.",
+  "description": "A team of synthetic employees (AI agents) that advises independent restaurants. Runs on Netlify (demo) or locally on a laptop (client work).",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs && node scripts/test-local.mjs",
+    "local": "node scripts/local.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

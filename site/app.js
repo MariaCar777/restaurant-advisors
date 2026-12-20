@@ -16,7 +16,7 @@ const SUGGESTIONS = {
   "compliance-safety": ["What do new servers need before their first shift in Utah?", "When does a food handler permit need renewing?"],
 };
 
-const state = { agents: [], current: "__team", threads: {}, busy: false, password: sessionStorage.getItem("ra-pw") || "" };
+const state = { agents: [], client: { name: "Canyon Grill", demo: true }, current: "__team", threads: {}, busy: false, password: sessionStorage.getItem("ra-pw") || "" };
 const $ = (id) => document.getElementById(id);
 
 // ---------- tiny, safe markdown ----------
@@ -102,11 +102,11 @@ function renderHead() {
     head.innerHTML = `<h1>${esc(a.name)}</h1><p>${esc(a.role)} · <span class="badge ${a.model}">${a.model} brain</span></p>`;
   }
   document.querySelectorAll(".member").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.agent === state.current)));
-  $("q").placeholder = state.current === "__team" ? "Ask the whole team a question about Canyon Grill…" : `Ask ${firstName(agentById(state.current))} a question…`;
+  $("q").placeholder = state.current === "__team" ? `Ask the whole team a question about ${state.client.name}…` : `Ask ${firstName(agentById(state.current))} a question…`;
 }
 
 function renderSuggest() {
-  const list = state.threads[state.current]?.length ? [] : (SUGGESTIONS[state.current] || []);
+  const list = state.threads[state.current]?.length || !state.client.demo ? [] : (SUGGESTIONS[state.current] || []);
   $("suggest").innerHTML = list.map((s) => `<button type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join("");
 }
 
@@ -114,7 +114,9 @@ function renderThread() {
   const items = state.threads[state.current] || [];
   $("thread").innerHTML = items.length ? items.map((it) => it.html).join("") :
     `<div class="msg"><div class="md"><p>${state.current === "__team"
-      ? "Ask anything about Canyon Grill's sales, menu, reviews, staffing, marketing or food safety. Everyone works from the same 12-week demo data from Review Pulse."
+      ? (state.client.demo
+        ? "Ask anything about Canyon Grill's sales, menu, reviews, staffing, marketing or food safety. Everyone works from the same 12-week demo data from Review Pulse."
+        : `Ask anything about ${state.client.name}: recipes, processes, staffing, training, costs, marketing or food safety. Everyone works from the files in this client's folder.`)
       : esc(`Hi, I'm ${firstName(agentById(state.current))}. ${agentById(state.current).description}`)}</p></div></div>`;
   $("thread").scrollTop = $("thread").scrollHeight;
   renderSuggest();
@@ -191,6 +193,12 @@ $("composer").addEventListener("submit", (e) => { e.preventDefault(); submit($("
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit($("q").value); } });
 
 fetch("agents.json").then((r) => r.json()).then((data) => {
+  if (data.client) state.client = data.client;
+  if (!state.client.demo) {
+    $("eyebrow").textContent = `${state.client.name}'s advisory team`;
+    $("fine").textContent = "Private workspace on this laptop. AI answers can be wrong: check them before acting.";
+    document.title = `Restaurant Advisors · ${state.client.name}`;
+  }
   state.agents = data.agents.map((a, i) => ({ ...a, color: COLORS[i % COLORS.length] }));
   renderMembers(); renderHead(); renderThread();
 }).catch(() => { $("thread").innerHTML = errorMsg("Could not load the team. Please reload the page."); });

@@ -10,6 +10,7 @@ Context for the agent team. The team advises **Canyon Grill**, a fictional indep
 | [04-labor-and-scheduling.md](04-labor-and-scheduling.md) | Scheduling to demand, sales per labor hour |
 | [05-utah-food-safety.md](05-utah-food-safety.md) | Utah food handler permits and restaurant permits |
 | [06-app-architecture.md](06-app-architecture.md) | How the web app runs on Netlify |
+| [07-run-on-your-laptop.md](07-run-on-your-laptop.md) | Running the team on your laptop for real clients |
 | [expert-roster.md](expert-roster.md) | Who is on the team and why |
 | [agent-brains.md](agent-brains.md) | Each agent's model and personality |
 | [skills-map.md](skills-map.md) | Shared skills and who uses them |

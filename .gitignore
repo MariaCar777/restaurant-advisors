@@ -4,3 +4,9 @@ netlify/functions/_team.mjs
 .netlify/
 .env
 .DS_Store
+
+# Client work stays on the laptop: never commit or deploy it.
+local/
+clients/*
+!clients/README.md
+!clients/example/

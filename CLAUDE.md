@@ -16,5 +16,8 @@ This repo is a team of expert AI agents that advise **Canyon Grill**, a fictiona
 ## Single source of truth
 Edit `scripts/team_spec.py`, then run `python scripts/generate_team.py` and `npm run build`. Push to main: Netlify redeploys.
 
+## Real clients
+Client files go in `clients/<client>/` (git-ignored, never pushed or deployed). Run with `npm run local -- <client>` or `start-local.bat`. Setup: docs/07-run-on-your-laptop.md.
+
 ## How to use
 - One expert: `@agent-<name> question`. Whole team: `@agent-orchestrator question`. Examples: docs/how-to-talk-to-your-experts.md.
