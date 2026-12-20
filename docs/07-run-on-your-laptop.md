@@ -37,6 +37,7 @@ npm run local                 # demo team
 ```
 
 ## Notes
+- If the folder was downloaded with git, the start file updates the app and the experts from GitHub each time it opens (only when the update is safe; otherwise it opens the copy you have). Client folders are never touched.
 - The app rebuilds every time it starts, so new files in the client folder are used right away.
 - Files must be `.md` or `.txt`. Every file goes into every answer from that expert, so keep them focused.
 - Back up `clients/` yourself: it is not on GitHub.
