@@ -12,7 +12,7 @@ never reach the website. Keep a backup somewhere you control (an encrypted drive
 5. Put documents only one expert needs in a folder named after that expert's id
    (`sop-trainer/`, `menu-engineer/`, `finance-controller/`, `operations-staffing/`, `compliance-safety/`,
    `sales-analyst/`, `guest-voice-analyst/`, `local-marketing/`, `orchestrator/`).
-6. Start the app: double-click `start-local.bat` (set `CLIENT=` inside it), or run `npm run local -- <client-id>`.
+6. Start the app: double-click the desktop icon or `start-local.bat` (choose the client with `CLIENT=` in `.env`), or run `npm run local -- <client-id>`.
 
 Files must be text: `.md` or `.txt`. For a Word or PDF file, save or export it as text first.
 Every file is sent with every question an expert gets, so keep files focused: a 40-page manual makes

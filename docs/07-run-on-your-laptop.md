@@ -9,7 +9,7 @@ the client's files live in `clients/<client>/`, which git ignores, so they never
 3. In the repo folder, copy `.env.example` to `.env` and open it in Notepad.
 4. Pick how the experts think (the next two sections). You can switch later by editing `.env`.
 5. Make the client folder: copy `clients/example` to `clients/llaneros` and fill it in (see `clients/README.md`).
-6. Open `start-local.bat` in Notepad and check `set CLIENT=llaneros`.
+6. In `.env`, set `CLIENT=llaneros` (with only one client folder you can leave it empty).
 7. Double-click `make-desktop-icon.bat` once. A **Restaurant Advisors** icon appears on your desktop.
 
 Every day: double-click the **Restaurant Advisors** desktop icon (or `start-local.bat`). A black window opens and your browser opens the app at
@@ -37,7 +37,7 @@ npm run local                 # demo team
 ```
 
 ## Notes
-- If the folder was downloaded with git, the start file updates the app and the experts from GitHub each time it opens (only when the update is safe; otherwise it opens the copy you have). Client folders are never touched.
+- If the folder was downloaded with git, the app updates itself and the experts and the experts from GitHub each time it opens (only when the update is safe; otherwise it opens the copy you have). Client folders are never touched.
 - The app rebuilds every time it starts, so new files in the client folder are used right away.
 - Files must be `.md` or `.txt`. Every file goes into every answer from that expert, so keep them focused.
 - Back up `clients/` yourself: it is not on GitHub.

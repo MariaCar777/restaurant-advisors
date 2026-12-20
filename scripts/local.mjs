@@ -4,7 +4,7 @@
 //   npm run local -- llaneros     one client, from clients/llaneros/
 // Settings come from the .env file next to package.json (see .env.example).
 import { createServer } from "node:http";
-import { readFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname, extname, normalize, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync, spawn } from "node:child_process";
@@ -20,7 +20,23 @@ if (existsSync(envFile)) {
   }
 }
 
-const client = (process.argv[2] || process.env.CLIENT || "").trim().toLowerCase();
+// Update the app and the experts from GitHub before starting (only a safe fast-forward;
+// skipped when offline, when git is missing or with --no-update / NO_UPDATE=1). clients/ and .env are git-ignored.
+if (existsSync(join(ROOT, ".git")) && !process.argv.includes("--no-update") && !process.env.NO_UPDATE) {
+  try {
+    execFileSync("git", ["pull", "--ff-only", "--quiet"], { cwd: ROOT, stdio: "pipe", timeout: 30000 });
+    console.log("Up to date.");
+  } catch { console.log("Could not update right now; opening the version already on this laptop."); }
+}
+
+// Which client: command line, then CLIENT in .env, then the only client folder there is.
+const listClients = () => existsSync(join(ROOT, "clients"))
+  ? readdirSync(join(ROOT, "clients")).filter((d) => d !== "example" && statSync(join(ROOT, "clients", d)).isDirectory()) : [];
+let client = (process.argv.slice(2).find((a) => !a.startsWith("--")) || process.env.CLIENT || "").trim().toLowerCase();
+if (!client && listClients().length === 1) client = listClients()[0];
+if (client && !existsSync(join(ROOT, "clients", client))) {
+  console.log(`No folder clients/${client}/ yet: opening the demo team instead.`); client = "";
+}
 const out = client ? `local/${client}` : "local/demo";
 const port = Number(process.env.PORT) || 8787;
 delete process.env.APP_PASSWORD; // only this computer can reach the app
