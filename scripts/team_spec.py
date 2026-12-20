@@ -174,7 +174,7 @@ Sources:
 - A food handler must obtain a food handler permit within 30 days after beginning employment that includes food handler services. (Utah Code 26-15-5, as amended by H.B. 232 (2020); now recodified in Title 26B)
 - Approved food handler training includes at least 75 minutes of training time and an exam. (Utah Code, via Justia)
 - A permit must be renewed no later than 7 days after the existing permit expires. (Utah Admin. Code R392-103-4)
-- A certified food safety manager (R392-101) is exempt from the separate food handler permit. (Utah DHHS R392-103)
+- A certified food safety manager (R392-101) is exempt from the separate food handler permit. (Utah DHHS R392-103) The exemption covers only the certified manager: every other food worker still needs a permit.
 - Restaurants also need a food establishment permit from the local health department and a seller's permit for sales tax. (Toast, Utah permits)
 
 Sources:
@@ -232,7 +232,7 @@ Sources:
 ## Central kitchen supplying a food truck (Utah and Salt Lake County)
 - A mobile food business must use an approved commissary under a written agreement renewed every year, return at the approved frequency, park there overnight and log every visit (date, time in and out, initials), keeping the log 1 year. (Utah R392-102-3 and -4)
 - Cooked TCS food must be cooled at the commissary, not on the truck, unless the health officer approves an exemption. Food arriving on the truck must be 41 F or below if cold, 135 F or above if hot. (Utah R392-102-12)
-- Nothing may be prepared or stored at home. A Salt Lake County unit needs a registered food safety manager certificate and a food handler card for each employee, kept on the unit. (Salt Lake County mobile guidelines, 2014: confirm current rules)
+- Nothing may be prepared or stored at home. A Salt Lake County unit needs a registered food safety manager certificate and a food handler card for every other employee, kept on the unit. These do not conflict: the certified manager is exempt from the separate handler permit, but every other food worker still needs one. (Salt Lake County mobile guidelines, 2014: confirm current rules)
 - A permit from one Utah local health department must be recognized by the others. (Utah R392-102-4(7))
 
 ## Standardizing for growth
