@@ -10,8 +10,9 @@ the client's files live in `clients/<client>/`, which git ignores, so they never
 4. Pick how the experts think (the next two sections). You can switch later by editing `.env`.
 5. Make the client folder: copy `clients/example` to `clients/llaneros` and fill it in (see `clients/README.md`).
 6. Open `start-local.bat` in Notepad and check `set CLIENT=llaneros`.
+7. Double-click `make-desktop-icon.bat` once. A **Restaurant Advisors** icon appears on your desktop.
 
-Every day: double-click `start-local.bat`. A black window opens and your browser opens the app at
+Every day: double-click the **Restaurant Advisors** desktop icon (or `start-local.bat`). A black window opens and your browser opens the app at
 http://localhost:8787. Close the black window to stop. Only your laptop can open that address.
 
 ## Option 1: Claude API (best answers, pay per use)
