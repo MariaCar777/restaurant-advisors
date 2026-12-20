@@ -3,8 +3,8 @@
 This repo is a team of expert AI agents that advise **Canyon Grill**, a fictional independent restaurant with 2 locations in Utah County. It continues Maria Carmona's Review Pulse project (CAI 2300, Assignment 4): same ideal customer, same demo sales and reviews.
 
 ## The team
-- Agents: `.claude/agents/` (10). Rosa (`orchestrator`) runs the team; Ada (`agent-builder`) builds new agents.
-- Skills: `.claude/skills/` (11, shared between agents; see docs/skills-map.md).
+- Agents: `.claude/agents/` (11). Rosa (`orchestrator`) runs the team; Ada (`agent-builder`) builds new agents.
+- Skills: `.claude/skills/` (14, shared between agents; see docs/skills-map.md).
 - Knowledge: `knowledge/<agent>/` per agent, plus `knowledge/shared/canyon-grill-facts.md` that every agent reads first.
 - Brains and personalities: docs/agent-brains.md. Research: docs/.
 

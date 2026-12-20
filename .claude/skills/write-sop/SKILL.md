@@ -7,7 +7,7 @@ description: Turn a decision into a one-page standard operating procedure.
 
 Turn a decision into a one-page standard operating procedure.
 
-Used by: operations-staffing, sop-trainer, compliance-safety
+Used by: operations-staffing, sop-trainer, production-quality, compliance-safety
 
 ## Steps
 1. Title, purpose (1 sentence), owner, when it applies.

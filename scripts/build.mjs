@@ -20,7 +20,7 @@ const SITE_OUT = OUT ? join(ROOT, OUT, "site") : join(ROOT, "dist");
 const TEAM_OUT = OUT ? join(ROOT, OUT, "team.mjs") : join(ROOT, "netlify/functions/_team.mjs");
 const CLAUDE_CODE_ONLY = new Set(["agent-builder"]); // listed in the app, but not chat-enabled
 const ORDER = ["orchestrator", "sales-analyst", "menu-engineer", "guest-voice-analyst", "finance-controller",
-  "operations-staffing", "local-marketing", "sop-trainer", "compliance-safety", "agent-builder"];
+  "operations-staffing", "local-marketing", "sop-trainer", "production-quality", "compliance-safety", "agent-builder"];
 
 function parseFrontmatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);

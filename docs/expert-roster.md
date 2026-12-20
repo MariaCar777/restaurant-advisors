@@ -11,7 +11,8 @@ If I were a consultant helping an independent restaurant owner (Maria's Review P
 | finance-controller | Grace Okafor | Checks prime cost, margins and whether a change pays for itself. |
 | operations-staffing | Luis Herrera | Matches staff to demand and fixes service speed. |
 | local-marketing | Jade Kim | Brings guests in on slow days and protects the online rating. |
-| sop-trainer | Ben Carter | Turns decisions into one-page SOPs and training notes. |
+| sop-trainer | Ben Carter | Turns decisions into one-page SOPs, recipe cards and training plans, and finds out why staff skip steps. |
+| production-quality | Elena Vargas | Central kitchen production: batch recipes, yields, specs, HACCP-style control points and quality checks at handoff. |
 | compliance-safety | Tom Becker | Utah food handler and food safety rules. |
 | agent-builder | Ada Lin | Meta agent: creates and improves agents and skills (Claude Code only). |
 

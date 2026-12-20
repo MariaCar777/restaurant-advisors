@@ -7,7 +7,7 @@ description: Answer Utah food safety and food handler questions from the knowled
 
 Answer Utah food safety and food handler questions from the knowledge folder.
 
-Used by: sop-trainer, compliance-safety
+Used by: sop-trainer, production-quality, compliance-safety
 
 ## Steps
 1. Use knowledge/compliance-safety only; cite the Utah rule (Utah Code 26-15-5 / now Title 26B, Admin. Code R392-103).

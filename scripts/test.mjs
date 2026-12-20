@@ -87,7 +87,7 @@ n = 0;
 reply = (b) => { n++; return b.model === "claude-haiku-5-5"
   ? { status: 200, body: { stop_reason: "max_tokens", content: [{ type: "text", text: "**" }] } }
   : { status: 200, body: { content: [{ type: "text", text: "Wait-time SOP: 1. Quote honestly. 2. Check back every 15 minutes. 3. Log it." }] } }; };
-r = await read(post({ password: "secret", mode: "ask", agent: "sop-trainer", messages: [{ role: "user", content: "SOP please" }] }));
+r = await read(post({ password: "secret", mode: "ask", agent: "compliance-safety", messages: [{ role: "user", content: "SOP please" }] }));
 assert.equal(n, 2); assert.equal(calls.at(-1).body.model, "claude-sonnet-5-5"); assert.match(r.data.text, /Wait-time SOP/);
 ok("empty Haiku answer -> retried on Sonnet");
 

@@ -20,7 +20,7 @@ try {
   const team = (await import(pathToFileURL(join(out, "team.mjs")).href)).default;
   const sop = team["sop-trainer"].system, sales = team["sales-analyst"].system;
   assert.match(sales, /TEST-FACT-123/); assert.match(sales, /SHARED-RECIPE-456/); assert.doesNotMatch(sales, /SOP-ONLY-789/);
-  assert.match(sop, /SOP-ONLY-789/); ok("client build: fact sheet + shared files for all, expert folder only for that expert");
+  assert.match(sop, /SOP-ONLY-789/); assert.match(team["production-quality"].system, /TEST-FACT-123/); assert.match(sop, /Five Whys/); ok("client build: fact sheet + shared files for all, expert folder only for that expert");
   assert.doesNotMatch(sales, /Canyon Grill|\$2,834|canyon-grill-facts/); ok("client build: no Canyon Grill name, numbers or fact sheet");
   assert.match(sales, /advising \*\*Taqueria Prueba\*\*/); assert.match(sales, /Write your answers in Spanish/); ok("client build: client note and answer language");
   const pub = JSON.parse(readFileSync(join(out, "site", "agents.json"), "utf8"));

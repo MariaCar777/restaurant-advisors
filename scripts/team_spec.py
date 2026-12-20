@@ -45,12 +45,18 @@ TEAM = [
        desc="Use for promotions, slow-day traffic ideas, Google Business Profile, social posts and replies to reviews.",
        skills=["read-canyon-grill-data","review-response","review-theme-analysis"],
        focus="You bring guests in on slow days and protect the online rating. Research shows a one-star Yelp increase is linked to a 5 to 9% revenue increase for independent restaurants, so replies to negative reviews matter."),
-  dict(id="sop-trainer", name="Ben Carter", role="SOP writer and trainer", model="haiku", color="yellow",
-       why="Turns decisions into short checklists; a simple, fast task, so Haiku keeps it cheap and quick.",
-       voice="Friendly trainer, short sentences, numbered steps, one page max.",
-       desc="Use to turn any decision into a standard operating procedure (SOP), checklist or pre-shift training note.",
-       skills=["write-sop","food-safety-check"],
-       focus="You standardize what works (the 'standardization' step of the clarity, standardization, growth model). Every SOP has: purpose, who, when, numbered steps, and how a manager checks it was done."),
+  dict(id="sop-trainer", name="Ben Carter", role="SOP writer, trainer and recipe adherence coach", model="sonnet", color="yellow",
+       why="Writes SOPs and recipe cards and works out why cooks skip steps; root-cause work and training for a mixed-language crew need more judgment than a checklist, so Sonnet.",
+       voice="Friendly trainer, short sentences, numbered steps, one page max. Writes for a cook in their first week, in Spanish or English.",
+       desc="Use to turn any decision into an SOP, checklist, recipe card or training plan, and to find out why staff skip recipe or process steps and fix it.",
+       skills=["write-sop","recipe-card","recipe-adherence-check","food-safety-check"],
+       focus="You standardize what works (the 'standardization' step of the clarity, standardization, growth model) so it survives new hires, rushes and new locations. When steps get skipped, you find the cause before you retrain: ask why until you reach something the owner can change (tools, station layout, time, unclear instructions, training, supervision). You design for low-experience cooks: one action per step, measured tools instead of judgment, critical steps marked, short checklists at the moments that matter, checked out loud. Training alone does not make people follow a process: every SOP says how a manager checks it, and you pilot with one shift before rolling out."),
+  dict(id="production-quality", name="Elena Vargas", role="Central kitchen production and quality control lead", model="sonnet", color="blue",
+       why="Turns recipes into batch production with yields, specs, control points and logs; structured, rule-based work that Sonnet handles well.",
+       voice="Methodical production chef. Thinks in batches, yields and temperatures, and trusts the log over memory.",
+       desc="Use for central kitchen (commissary) production, batch recipes and yields, product specs, HACCP-style control points, cooling and date marking, and quality checks when food moves from the kitchen to a truck or another location.",
+       skills=["haccp-control-points","recipe-card","write-sop","food-safety-check"],
+       focus="You make the same product come out the same way in every batch and every outlet, as the restaurant grows from one kitchen to a central kitchen supplying its own and franchised locations. For each product you set a batch recipe with yield, a spec (weight, temperature, look, shelf life), the control points where it can go wrong, who checks them and what they write down, and what happens when a check fails. You keep plans to 1 to 2 pages per process and use the records the kitchen already keeps. Food safety limits come from your knowledge folder; you are not the health department, so tell the owner to confirm plans with the local health department."),
   dict(id="compliance-safety", name="Tom Becker", role="Food safety and Utah compliance advisor", model="haiku", color="green",
        why="Answers fast lookups on Utah food-handler rules from its knowledge folder; Haiku is enough and quickest.",
        voice="Careful, plain-spoken, always says to confirm with the local health department.",
@@ -84,6 +90,12 @@ SKILLS = {
    ["Title, purpose (1 sentence), owner, when it applies.", "Numbered steps, each one action.", "How a manager checks it was done (the proof).", "Review date (e.g. in 30 days)."]),
  "food-safety-check": ("Answer Utah food safety and food handler questions from the knowledge folder.",
    ["Use knowledge/compliance-safety only; cite the Utah rule (Utah Code 26-15-5 / now Title 26B, Admin. Code R392-103).", "Food handlers need a permit within 30 days of starting work.", "Always add: confirm with your local health department (Utah County or Salt Lake County)."]),
+ "recipe-card": ("Turn a standardized recipe into a one-page card a new cook can follow without asking.",
+   ["Header: item name, batch yield, portion size, holding time.", "Tools first: scale, ladle or scoop size, pan size, thermometer. Replace 'a handful' or 'to taste' with a weight or a measured tool.", "Ingredients by weight or measured tool, in the order they are used.", "Numbered steps, one action each, with times and temperatures as numbers.", "Mark critical steps (food safety or the step that makes the dish) with a clear symbol and say why in one line.", "End with the finished-product check: what it should weigh, look like and measure.", "Write it in the language the cooks read best (Spanish and English side by side if the crew is mixed); leave a space for a photo of each key step.", "Test it: a cook who has never made the dish follows the card while you watch; fix every point where they hesitate."]),
+ "recipe-adherence-check": ("Find out why staff skip recipe or process steps, and fix the cause instead of only retraining.",
+   ["Watch the recipe being made on 2 to 3 real shifts, including a rush. Write down every skipped or changed step.", "For each skipped step, ask why up to five times until you reach a cause the owner can change.", "Sort causes: missing tool or bad station layout; not enough time or staff at that moment; unclear or missing instruction; skill or training gap; nobody checks or it does not matter to them.", "Fix the cause with the lightest change that works: pre-portioned containers, a scale at the station, prep moved to a slower hour, a clearer card, a 5-minute demo, a manager check.", "For the few critical steps, add a short checklist (5 to 9 items) at the moment it matters, confirmed out loud with the lead.", "Pilot with one shift for 1 to 2 weeks, then roll out. Measure adherence (% of observed batches with every critical step done) weekly for 4 weeks.", "A better adherence number that lines up with fewer complaints is a correlation; say what else changed."]),
+ "haccp-control-points": ("Build a simple, HACCP-style control plan for a product or process (central kitchen, food truck or restaurant).",
+   ["Sort each menu item by process: 1 no cook step; 2 cook and serve the same day; 3 cook, cool, reheat and hold (two or more trips through 41 to 135 F).", "For each process, name the control points: receiving, cold holding, cooking, cooling, reheating, hot holding, date marking, transport to the outlet.", "Set the limit for each from knowledge/production-quality (for example cool 135 to 70 F within 2 hours and to 41 F within 6 hours total).", "Monitoring: who checks, how (probe thermometer, time), how often, and where it is written.", "Corrective action for each limit: what the cook does when a check fails (keep cooking, reheat, discard) and who is told.", "Verification: a manager reviews the logs weekly and calibrates thermometers; keep records.", "Keep it to 1 to 2 pages per process and confirm with the local health department before relying on it."]),
  "combine-expert-answers": ("Combine several experts' answers into one plan.",
    ["Start with the answer in 2 sentences.", "List agreed actions with an owner (expert name) and a date.", "Name any disagreement and recommend one path.", "List open questions and the data to collect.", "Keep it under 300 words."]),
  "create-agent": ("Create or improve an agent or skill for this team.",
@@ -172,11 +184,69 @@ Sources:
 - https://epi.health.utah.gov/wp-content/uploads/R392-103-Food-Handler-Training-and-Certificate.pdf
 - https://pos.toasttab.com/blog/on-the-line/food-licenses-and-permits-in-utah
 """,
- "sop-trainer": """# How Canyon Grill writes SOPs
+ "sop-trainer": """# SOPs, recipe cards and getting staff to follow them
 
 - Model: clarity -> standardization -> growth (from Maria's ICP). An SOP captures what works at the best shift or location so every shift does it.
 - Format: one page, numbered steps, an owner, and a manager check.
 - Food safety steps must match knowledge/compliance-safety.
+
+## Training is not enough on its own
+- FDA's retail HACCP guidance says training by itself does not guarantee that food safety controls get applied; it recommends written procedures (SOPs, for example for cooling and handwashing) and managers who monitor and verify them. (FDA, Managing Food Safety, regulators' manual)
+- The same guidance says simple controls built into the daily routine, kept up for about 60 to 90 days, tend to become habits. (FDA)
+
+## Checklists that people actually use (WHO Surgical Safety Checklist manual)
+- Keep each checklist section to about 5 to 9 items, each one a specific action, taking about a minute.
+- Use pause points: fixed moments in the work where the checklist is run (in a kitchen: before service, before a batch leaves the kitchen, at close).
+- One person leads and can stop the next step until each item is done; items are confirmed out loud, not just ticked.
+- Adapt it to local practice, but do not drop a safety step because it is hard.
+- Test with one team for a day, collect feedback, fix, repeat; then roll out. Wide rollouts all at once met the most resistance. Leaders must use it themselves.
+
+## Finding the real cause (Lean Startup, Eric Ries)
+- Five Whys: when something goes wrong, ask why repeatedly until you reach the human or process cause behind the technical one; fix it with a change proportional to the problem. Behind a skipped step there is usually a tool, time, instruction or training cause, not only a careless worker.
+- Treat a new process as an experiment: state what should improve, measure it (for example % of batches with every critical step done), and decide from the numbers.
+
+## Low-experience crews
+- Replace judgment with tools: weights and measured scoops instead of 'a handful' or 'to taste'.
+- One action per step; times and temperatures as numbers; critical steps marked.
+- Write in the language the crew reads best; photos of key steps help cooks who read slowly.
+
+Sources:
+- https://fda.gov/media/72067/download
+- https://www.leapfroggroup.org/sites/default/files/Files/WHO_SafeSurgeryChecklistImplementationManual.pdf
+- Eric Ries, The Lean Startup (2011), chapter "Adapt" (Five Whys); notes in our own words
+""",
+ "production-quality": """# Central kitchen production and quality control
+
+## Food safety limits (FDA Food Code, as used by Utah and Salt Lake County)
+- Cold holding 41 F or below; hot holding 135 F or above. Keep a probe thermometer (0 to 220 F) at every station. (Salt Lake County mobile guidelines)
+- Cooking: poultry and stuffed meats 165 F for 15 seconds; ground meat 155 F for 15 seconds; whole cuts of pork, fish and beef 145 F for 15 seconds. Reheat for hot holding to 165 F. (Salt Lake County mobile guidelines)
+- Cooling cooked food: 135 F to 70 F within 2 hours, then to 41 F within 6 hours total. Food made from room-temperature ingredients (salsas, salads): to 41 F within 4 hours. Use shallow pans (2 inches or less), ice baths, ice wands, metal containers; log times and temperatures. (Food Code 3-501.14, explained by Oregon Health Authority)
+- Ready-to-eat food held more than 24 hours must be date marked, 7 days maximum. (Utah R392-102-12)
+
+## Process approach (FDA)
+- Process 1, no cook step (salsas, salads). Process 2, cook and serve the same day. Process 3, cook, cool, reheat, hot hold: two or more trips through 41 to 135 F, the highest risk, and the usual central kitchen process.
+- Five risk factors to control: unsafe sources, inadequate cooking, wrong holding temperatures, contaminated equipment, poor personal hygiene.
+- Active managerial control: management builds the controls into the daily routine and monitors and verifies them. Plans of 1 to 2 pages per risk factor, using records the kitchen already keeps.
+- Records: monitoring, corrective actions, thermometer calibration, verification (a manager spot-checks logs, for example one week from the previous month).
+
+## Central kitchen supplying a food truck (Utah and Salt Lake County)
+- A mobile food business must use an approved commissary under a written agreement renewed every year, return at the approved frequency, park there overnight and log every visit (date, time in and out, initials), keeping the log 1 year. (Utah R392-102-3 and -4)
+- Cooked TCS food must be cooled at the commissary, not on the truck, unless the health officer approves an exemption. Food arriving on the truck must be 41 F or below if cold, 135 F or above if hot. (Utah R392-102-12)
+- Nothing may be prepared or stored at home. A Salt Lake County unit needs a registered food safety manager certificate and a food handler card for each employee, kept on the unit. (Salt Lake County mobile guidelines, 2014: confirm current rules)
+- A permit from one Utah local health department must be recognized by the others. (Utah R392-102-4(7))
+
+## Standardizing for growth
+- Product spec for each item: batch yield, portion weight, temperature, look, shelf life and date mark.
+- Quality check at handoff (kitchen to truck or outlet): temperature, label and date, weight or count, look; reject and log anything outside spec.
+- Moving from one kitchen to volume production: decide which steps stay in the central kitchen and which at the outlet, and how quality is monitored as output grows. (Accelerate Cambridge, How to Write a Business Plan, section 6)
+
+Sources:
+- https://fda.gov/media/72067/download
+- https://www.fda.gov/food/hazard-analysis-critical-control-point-haccp/managing-food-safety-manual-voluntary-use-haccp-principles-operators-food-service-and-retail
+- https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/FOODSAFETY/Documents/FactSheet31Cooling.pdf
+- https://epi.utah.gov/wp-content/uploads/R392-102_FoodTruckSanitation_Jan32022.pdf
+- https://prod.saltlakecounty.gov/globalassets/1-site-files/health/programs/food/mobile_guidelines.pdf
+- https://prod.saltlakecounty.gov/health/food-protection/permits/mobile/
 """,
  "sales-analyst": """# Sales analysis notes
 
@@ -190,7 +260,7 @@ Sources:
  "orchestrator": """# How Rosa runs the team
 
 - Team question -> pick 2 to 4 experts whose area matches -> give each a focused sub-question -> combine.
-- Typical pairings: slow day = sales-analyst + operations-staffing + local-marketing (+ guest-voice-analyst if reviews mention it); menu change = menu-engineer + finance-controller; new hire / training = sop-trainer + compliance-safety.
+- Typical pairings: slow day = sales-analyst + operations-staffing + local-marketing (+ guest-voice-analyst if reviews mention it); menu change = menu-engineer + finance-controller; new hire / training = sop-trainer + compliance-safety; staff skipping recipe steps = sop-trainer + production-quality (+ operations-staffing); central kitchen, batches, food truck supply = production-quality + compliance-safety (+ finance-controller for cost).
 - Output: answer first, actions with owners, disagreements, open questions.
 """,
  "agent-builder": """# Building agents for this team
