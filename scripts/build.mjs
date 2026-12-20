@@ -23,6 +23,7 @@ const ORDER = ["orchestrator", "sales-analyst", "menu-engineer", "guest-voice-an
   "operations-staffing", "local-marketing", "sop-trainer", "production-quality", "compliance-safety", "agent-builder"];
 
 function parseFrontmatter(text) {
+  text = text.replace(/\r\n/g, "\n"); // Windows checkouts may use CRLF
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error("missing frontmatter");
   const data = {}; let listKey = null;
@@ -41,7 +42,7 @@ function readTextFiles(dir) {
   return readdirSync(dir).sort().flatMap((f) => {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) return readTextFiles(p);
-    return /\.(md|txt)$/i.test(f) ? [{ name: p.slice(ROOT.length + 1).replaceAll("\\", "/"), text: readFileSync(p, "utf8").trim() }] : [];
+    return /\.(md|txt)$/i.test(f) ? [{ name: p.slice(ROOT.length + 1).replaceAll("\\", "/"), text: readFileSync(p, "utf8").replace(/\r\n/g, "\n").trim() }] : [];
   });
 }
 
